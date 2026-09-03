@@ -54,20 +54,20 @@ export default function TermsPage() {
           
           <h2 className="text-2xl font-bold text-gray-900 mt-8 mb-4">1. Acceptance of Terms</h2>
           <p className="text-gray-600 mb-6">
-            By accessing or using Hermello&apos;s loyalty tracking platform ("Service"), you agree to be bound by these Terms of Service ("Terms"). If you do not agree to these Terms, you may not access or use the Service. These Terms apply to all users of the Service, including businesses, developers, and end users.
+            By accessing or using Hermello&apos;s employee engagement platform ("Service"), you agree to be bound by these Terms of Service ("Terms"). If you do not agree to these Terms, you may not access or use the Service. These Terms apply to all users of the Service, including businesses, HR administrators, managers, and employees.
           </p>
 
           <h2 className="text-2xl font-bold text-gray-900 mt-8 mb-4">2. Description of Service</h2>
           <p className="text-gray-600 mb-6">
-            Hermello provides a customer engagement and loyalty tracking platform that allows businesses to create, manage, and optimize loyalty programs. The Service includes:
+            Hermello provides an employee engagement and recognition platform that allows businesses to create, manage, and optimize workplace recognition programs. The Service includes:
           </p>
           <ul className="list-disc pl-6 text-gray-600 mb-6 space-y-2">
-            <li>Points and rewards program management</li>
-            <li>Customer tier and segmentation tools</li>
-            <li>Real-time analytics and engagement dashboards</li>
-            <li>Referral and re-engagement campaign tools</li>
-            <li>Multi-brand and multi-location support</li>
-            <li>Integration capabilities with POS, e-commerce, and CRM systems</li>
+            <li>Employee recognition and points-based rewards management</li>
+            <li>Team segmentation and department-level engagement tools</li>
+            <li>Real-time engagement analytics and morale dashboards</li>
+            <li>Peer-to-peer recognition and manager-led shoutout tools</li>
+            <li>Multi-department and multi-location support</li>
+            <li>SMS and email notification capabilities for recognition alerts</li>
           </ul>
 
           <h2 className="text-2xl font-bold text-gray-900 mt-8 mb-4">3. Account Registration and Security</h2>
@@ -98,24 +98,24 @@ export default function TermsPage() {
             <li>Impersonate any person or entity or misrepresent your affiliation</li>
             <li>Collect or harvest personal information without consent</li>
             <li>Use the Service for any illegal or unauthorized purpose</li>
-            <li>Manipulate loyalty points or rewards in a fraudulent manner</li>
+            <li>Manipulate recognition points or rewards in a fraudulent manner</li>
           </ul>
 
-          <h2 className="text-2xl font-bold text-gray-900 mt-8 mb-4">5. Loyalty Program Rules</h2>
+          <h2 className="text-2xl font-bold text-gray-900 mt-8 mb-4">5. Employee Engagement Program Rules</h2>
           
           <h3 className="text-xl font-semibold text-gray-900 mt-6 mb-3">5.1 Program Configuration</h3>
           <p className="text-gray-600 mb-6">
-            You are responsible for configuring your loyalty program in compliance with all applicable laws and regulations. You must clearly communicate your program&apos;s terms, earning rules, and redemption policies to your customers.
+            You are responsible for configuring your employee engagement program in compliance with all applicable employment laws and regulations. You must clearly communicate your program&apos;s terms, earning rules, and redemption policies to your employees.
           </p>
 
-          <h3 className="text-xl font-semibold text-gray-900 mt-6 mb-3">5.2 Customer Consent</h3>
+          <h3 className="text-xl font-semibold text-gray-900 mt-6 mb-3">5.2 Employee Consent</h3>
           <p className="text-gray-600 mb-6">
-            You must obtain appropriate consent from your customers before enrolling them in your loyalty program and before sending them any communications related to the program.
+            You must obtain appropriate consent from your employees before enrolling them in your recognition program and before sending them any communications related to the program, including SMS notifications.
           </p>
 
           <h3 className="text-xl font-semibold text-gray-900 mt-6 mb-3">5.3 Rewards Fulfillment</h3>
           <p className="text-gray-600 mb-6">
-            You are solely responsible for fulfilling any rewards, discounts, or benefits promised to your customers through your loyalty program. Hermello is not responsible for any rewards or benefits offered through your program.
+            You are solely responsible for fulfilling any rewards, gift cards, extra PTO, or other benefits promised to your employees through your recognition program. Hermello is not responsible for any rewards or benefits offered through your program.
           </p>
 
           <h2 className="text-2xl font-bold text-gray-900 mt-8 mb-4">6. Fees and Payment</h2>
@@ -173,7 +173,7 @@ export default function TermsPage() {
 
           <h3 className="text-xl font-semibold text-gray-900 mt-6 mb-3">10.2 Limitation of Liability</h3>
           <p className="text-gray-600 mb-6">
-            TO THE MAXIMUM EXTENT PERMITTED BY LAW, VOLT INTERNAL COMMS SHALL NOT BE LIABLE FOR ANY INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL, OR PUNITIVE DAMAGES, OR ANY LOSS OF PROFITS OR REVENUES, WHETHER INCURRED DIRECTLY OR INDIRECTLY, OR ANY LOSS OF DATA, USE, GOODWILL, OR OTHER INTANGIBLE LOSSES.
+            TO THE MAXIMUM EXTENT PERMITTED BY LAW, HERMELLO SHALL NOT BE LIABLE FOR ANY INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL, OR PUNITIVE DAMAGES, OR ANY LOSS OF PROFITS OR REVENUES, WHETHER INCURRED DIRECTLY OR INDIRECTLY, OR ANY LOSS OF DATA, USE, GOODWILL, OR OTHER INTANGIBLE LOSSES.
           </p>
 
           <h3 className="text-xl font-semibold text-gray-900 mt-6 mb-3">10.3 Maximum Liability</h3>
@@ -190,7 +190,7 @@ export default function TermsPage() {
             <li>Your violation of these Terms</li>
             <li>Your violation of any rights of another party</li>
             <li>Your violation of applicable laws or regulations</li>
-            <li>Your loyalty program and any rewards or benefits you offer to customers</li>
+            <li>Your employee engagement program and any rewards or benefits you offer to employees</li>
           </ul>
 
           <h2 className="text-2xl font-bold text-gray-900 mt-8 mb-4">12. Termination</h2>
@@ -253,7 +253,7 @@ export default function TermsPage() {
 
           <h3 className="text-xl font-semibold text-gray-900 mt-6 mb-3">16.2 What We Send</h3>
           <p className="text-gray-600 mb-6">
-            Hermello <strong>only sends alert related text messages</strong> via SMS. We do not send marketing, promotional, or advertising messages of any kind.
+            Hermello <strong>only sends alert related text messages</strong> via SMS. We do not send marketing, promotional, or advertising messages of any kind. Examples of alerts include recognition notifications, reward activity updates, and account security alerts.
           </p>
 
           <h3 className="text-xl font-semibold text-gray-900 mt-6 mb-3">16.3 Opt-In</h3>
@@ -294,7 +294,7 @@ export default function TermsPage() {
           <div className="bg-gray-50 rounded-lg p-6 mb-8">
             <p className="text-gray-600 mb-2"><strong>Email:</strong> <a href="mailto:support@tryhermello.com" className="text-[#272329] hover:text-[#4A234F]">support@tryhermello.com</a></p>
             <p className="text-gray-600 mb-2"><strong>Support:</strong> <a href="mailto:support@tryhermello.com" className="text-[#272329] hover:text-[#4A234F]">support@tryhermello.com</a></p>
-            <p className="text-gray-600"><strong>Website:</strong> <a href="https://tryhermello.com" className="text-[#272329] hover:text-[#4A234F]">https://tryhermello.com</a></p>
+            <p className="text-gray-600"><strong>Website:</strong> <a href="https://hermello.com" className="text-[#272329] hover:text-[#4A234F]">https://hermello.com</a></p>
           </div>
 
         </div>
@@ -307,7 +307,7 @@ export default function TermsPage() {
             <div>
               <span className="text-2xl font-extrabold text-white tracking-tight">Hermello</span>
               <p className="text-gray-400 mt-3">
-                Hermello — loyalty tracking software that drives real engagement.
+                Hermello — employee engagement software that drives real culture.
               </p>
             </div>
             <div>

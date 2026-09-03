@@ -54,7 +54,7 @@ export default function PrivacyPage() {
           
           <h2 className="text-2xl font-bold text-gray-900 mt-8 mb-4">1. Introduction</h2>
           <p className="text-gray-600 mb-6">
-            Hermello ("we," "our," or "us") is committed to protecting your privacy. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you use our loyalty tracking platform and website at hermello.com.
+            Hermello ("we," "our," or "us") is committed to protecting your privacy. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you use our employee engagement and recognition platform and website at hermello.com.
           </p>
 
           <h2 className="text-2xl font-bold text-gray-900 mt-8 mb-4">2. Information We Collect</h2>
@@ -68,13 +68,13 @@ export default function PrivacyPage() {
             <li>Payment information (processed by third-party payment processors)</li>
           </ul>
 
-          <h3 className="text-xl font-semibold text-gray-900 mt-6 mb-3">2.2 Customer Loyalty Data</h3>
-          <p className="text-gray-600 mb-4">When you use our loyalty tracking platform, we collect data to power your loyalty program, including:</p>
+          <h3 className="text-xl font-semibold text-gray-900 mt-6 mb-3">2.2 Employee Engagement Data</h3>
+          <p className="text-gray-600 mb-4">When you use our employee engagement platform, we collect data to power your recognition programs, including:</p>
           <ul className="list-disc pl-6 text-gray-600 mb-6 space-y-2">
-            <li>Customer purchase history and transaction data</li>
-            <li>Points balances and redemption history</li>
-            <li>Engagement metrics (visits, referrals, reviews)</li>
-            <li>Customer tier and segment information</li>
+            <li>Employee recognition activity and points history</li>
+            <li>Reward redemption records</li>
+            <li>Engagement metrics (participation rates, recognition trends, morale scores)</li>
+            <li>Team and department segmentation information</li>
           </ul>
 
           <h3 className="text-xl font-semibold text-gray-900 mt-6 mb-3">2.3 Information Collected Automatically</h3>
@@ -88,17 +88,17 @@ export default function PrivacyPage() {
 
           <h3 className="text-xl font-semibold text-gray-900 mt-6 mb-3">2.4 Mobile Information Sharing</h3>
           <p className="text-gray-600 mb-6">
-            <strong>No mobile information will be shared or sold to third parties for marketing purposes.</strong> We are committed to protecting your mobile information and will only use it for the purposes outlined in this Privacy Policy, such as providing our loyalty platform and communicating with you about your account.
+            <strong>No mobile information will be shared or sold to third parties for marketing purposes.</strong> We are committed to protecting your mobile information and will only use it for the purposes outlined in this Privacy Policy, such as providing our employee engagement platform and communicating with you about your account via alert-related SMS messages.
           </p>
 
           <h2 className="text-2xl font-bold text-gray-900 mt-8 mb-4">3. How We Use Your Information</h2>
           <p className="text-gray-600 mb-4">We use the information we collect to:</p>
           <ul className="list-disc pl-6 text-gray-600 mb-6 space-y-2">
-            <li>Provide and maintain our loyalty tracking platform</li>
-            <li>Power your loyalty programs, points tracking, and rewards</li>
+            <li>Provide and maintain our employee engagement and recognition platform</li>
+            <li>Power your recognition programs, points tracking, and rewards</li>
             <li>Process your transactions and manage your account</li>
             <li>Send you service-related communications and program updates</li>
-            <li>Generate analytics and insights to improve your loyalty program performance</li>
+            <li>Generate analytics and insights to improve your team engagement and retention</li>
             <li>Detect and prevent fraud or abuse</li>
             <li>Comply with legal obligations</li>
           </ul>
@@ -218,7 +218,7 @@ export default function PrivacyPage() {
             <div>
               <span className="text-2xl font-extrabold text-white tracking-tight">Hermello</span>
               <p className="text-gray-400 mt-3">
-                Hermello — loyalty tracking software that drives real engagement.
+                Hermello — employee engagement software that drives real culture.
               </p>
             </div>
             <div>
