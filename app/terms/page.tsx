@@ -287,6 +287,11 @@ export default function TermsPage() {
             Carriers are not liable for delayed or undelivered messages. Delivery of SMS messages is subject to your mobile carrier&apos;s network availability and coverage.
           </p>
 
+          <h3 className="text-xl font-semibold text-gray-900 mt-6 mb-3">16.9 Participating Carriers</h3>
+          <p className="text-gray-600 mb-6">
+            Our SMS notifications are supported by the following participating wireless carriers: AT&amp;T, T-Mobile, Metro PCS, Verizon Wireless, US Cellular, Google Voice, Cellular One, Cellcom, Cellular South, Interop, and Clearsky. Carrier coverage may vary, and carriers are not liable for delayed or undelivered messages.
+          </p>
+
           <h2 className="text-2xl font-bold text-gray-900 mt-8 mb-4">17. Contact Information</h2>
           <p className="text-gray-600 mb-4">
             If you have any questions about these Terms, please contact us:
