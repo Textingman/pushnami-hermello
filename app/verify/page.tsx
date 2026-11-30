@@ -13,11 +13,19 @@ function VerifyPageContent() {
 
   useEffect(() => {
     // Get phone parameter from URL
-    const phoneParam = searchParams.get('phone');
+    // Note: browsers decode '+' as a space when it appears in query strings.
+    // We defensively restore it: if the phone starts with a space (decoded '+'),
+    // replace it back with '+' so the number displays correctly.
+    let phoneParam = searchParams.get('phone');
     
     if (!phoneParam) {
       setError('Invalid verification link. Phone number is missing.');
       return;
+    }
+
+    // Restore '+' if it was decoded as a space (Pushnami sends +1... unencoded)
+    if (phoneParam.startsWith(' ')) {
+      phoneParam = '+' + phoneParam.slice(1);
     }
 
     setPhone(phoneParam);
