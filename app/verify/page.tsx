@@ -39,22 +39,15 @@ function VerifyPageContent() {
   const handleConfirm = () => {
     setIsRedirecting(true);
 
-    // Build redirect URL with all parameters except 'phone'
-    const params = new URLSearchParams();
-    
-    searchParams.forEach((value, key) => {
-      if (key !== 'phone') {
-        params.append(key, value);
-      }
-    });
-
-    // Get destination URL
+    // Get destination URL - it already contains all required params (phone, sub3, etc.)
+    // encoded correctly by Pushnami when the short link was generated.
     const destination = searchParams.get('destination');
     
     if (destination) {
-      // Redirect to explicit destination with parameters
-      const redirectUrl = `${destination}?${params.toString()}`;
-      window.location.href = redirectUrl;
+      // Redirect directly to destination. The destination URL already has
+      // phone=%2B1... and sub3=... embedded. We must NOT append extra query
+      // params or we'll produce a double-? malformed URL.
+      window.location.href = destination;
     } else {
       // If no destination, show error
       setError('Invalid verification link. Destination is missing.');
