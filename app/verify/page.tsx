@@ -57,16 +57,21 @@ function VerifyPageContent() {
         return '?' + qs.replace(/\+/g, '%2B');
       });
 
-      // Collect any extra tracking params from the /verify URL (e.g. sub3)
-      // that URLSearchParams split out from the destination value.
+      // Collect any extra tracking params from the /verify URL (e.g. sub3, phone)
+      // that need to be forwarded to the Everflow destination.
+      // phone must be included and URL-encoded with %2B (not +) so Everflow
+      // receives it correctly as +1XXXXXXXXXX.
       const extraParams = new URLSearchParams();
       searchParams.forEach((value, key) => {
-        if (key !== 'phone' && key !== 'destination') {
+        if (key !== 'destination') {
           extraParams.append(key, value);
         }
       });
 
-      const extraStr = extraParams.toString();
+      // URLSearchParams.toString() encodes '+' as '+' (form-encoding), but
+      // Everflow expects '%2B'. Replace any '+' in the serialized query string
+      // with '%2B' so the phone number arrives correctly.
+      const extraStr = extraParams.toString().replace(/\+/g, '%2B');
       const redirectUrl = extraStr
         ? fixedDestination + (fixedDestination.includes('?') ? '&' : '?') + extraStr
         : fixedDestination;
