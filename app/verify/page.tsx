@@ -59,8 +59,7 @@ function VerifyPageContent() {
 
       // Collect any extra tracking params from the /verify URL (e.g. sub1, sub2, sub3)
       // that need to be forwarded to the Everflow destination.
-      // phone is excluded here and appended LAST so it always appears at the end
-      // of the final URL, matching Everflow's expected format.
+      // phone is intentionally excluded — rev/contact is traced via sub3.
       const extraParams = new URLSearchParams();
       searchParams.forEach((value, key) => {
         if (key !== 'destination' && key !== 'phone') {
@@ -68,23 +67,15 @@ function VerifyPageContent() {
         }
       });
 
-      // Build the redirect URL: destination + any sub params + phone last.
+      // Build the redirect URL: destination + any sub params (no phone).
       // URLSearchParams.toString() encodes '+' as '+' (form-encoding), but
       // Everflow expects '%2B'. Replace any '+' with '%2B' throughout.
       const extraStr = extraParams.toString().replace(/\+/g, '%2B');
       const separator = fixedDestination.includes('?') ? '&' : '?';
 
-      // Get the raw phone value and ensure '+' is encoded as '%2B'
-      const rawPhone = searchParams.get('phone') || '';
-      const encodedPhone = rawPhone.replace(/\+/g, '%2B');
-
-      let redirectUrl = fixedDestination;
-      if (extraStr) {
-        redirectUrl += separator + extraStr;
-      }
-      if (encodedPhone) {
-        redirectUrl += (redirectUrl.includes('?') ? '&' : '?') + 'phone=' + encodedPhone;
-      }
+      const redirectUrl = extraStr
+        ? fixedDestination + separator + extraStr
+        : fixedDestination;
 
       window.location.href = redirectUrl;
     } else {
