@@ -57,24 +57,34 @@ function VerifyPageContent() {
         return '?' + qs.replace(/\+/g, '%2B');
       });
 
-      // Collect any extra tracking params from the /verify URL (e.g. sub3, phone)
+      // Collect any extra tracking params from the /verify URL (e.g. sub1, sub2, sub3)
       // that need to be forwarded to the Everflow destination.
-      // phone must be included and URL-encoded with %2B (not +) so Everflow
-      // receives it correctly as +1XXXXXXXXXX.
+      // phone is excluded here and appended LAST so it always appears at the end
+      // of the final URL, matching Everflow's expected format.
       const extraParams = new URLSearchParams();
       searchParams.forEach((value, key) => {
-        if (key !== 'destination') {
+        if (key !== 'destination' && key !== 'phone') {
           extraParams.append(key, value);
         }
       });
 
+      // Build the redirect URL: destination + any sub params + phone last.
       // URLSearchParams.toString() encodes '+' as '+' (form-encoding), but
-      // Everflow expects '%2B'. Replace any '+' in the serialized query string
-      // with '%2B' so the phone number arrives correctly.
+      // Everflow expects '%2B'. Replace any '+' with '%2B' throughout.
       const extraStr = extraParams.toString().replace(/\+/g, '%2B');
-      const redirectUrl = extraStr
-        ? fixedDestination + (fixedDestination.includes('?') ? '&' : '?') + extraStr
-        : fixedDestination;
+      const separator = fixedDestination.includes('?') ? '&' : '?';
+
+      // Get the raw phone value and ensure '+' is encoded as '%2B'
+      const rawPhone = searchParams.get('phone') || '';
+      const encodedPhone = rawPhone.replace(/\+/g, '%2B');
+
+      let redirectUrl = fixedDestination;
+      if (extraStr) {
+        redirectUrl += separator + extraStr;
+      }
+      if (encodedPhone) {
+        redirectUrl += (redirectUrl.includes('?') ? '&' : '?') + 'phone=' + encodedPhone;
+      }
 
       window.location.href = redirectUrl;
     } else {
