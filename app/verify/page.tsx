@@ -50,33 +50,43 @@ function VerifyPageContent() {
     const destination = searchParams.get('destination');
     
     if (destination) {
-      // The destination URL's query string may have '+' instead of '%2B' because
-      // URLSearchParams decoded '%2B' to '+' when parsing. Re-encode '+' as '%2B'
-      // in the query string portion of the destination.
-      const fixedDestination = destination.replace(/\?(.*)/, (_match, qs) => {
-        return '?' + qs.replace(/\+/g, '%2B');
-      });
+      // Parse the destination into base URL and its existing query string.
+      // Next.js searchParams.get() fully decodes the value, so spaces, @, + etc.
+      // arrive as their literal characters — we re-encode everything cleanly below.
+      const qIdx = destination.indexOf('?');
+      const destBase = qIdx === -1 ? destination : destination.slice(0, qIdx);
+      const destQs = qIdx === -1 ? '' : destination.slice(qIdx + 1);
 
-      // Collect any extra tracking params from the /verify URL (e.g. sub1, sub2, sub3)
-      // that need to be forwarded to the Everflow destination.
-      // phone is intentionally excluded — rev/contact is traced via sub3.
-      const extraParams = new URLSearchParams();
+      // Start with the destination's own query params (already decoded by Next.js).
+      const params = new Map<string, string>();
+      if (destQs) {
+        for (const pair of destQs.split('&')) {
+          const eqIdx = pair.indexOf('=');
+          if (eqIdx === -1) continue;
+          params.set(pair.slice(0, eqIdx), pair.slice(eqIdx + 1));
+        }
+      }
+
+      // Add/override with top-level /verify params (all except 'destination').
+      // phone is now included — forwarded once, URL-encoded as %2B1XXXXXXXXXX.
+      // Use the corrected phone state value (with '+' restored) for the phone key.
       searchParams.forEach((value, key) => {
-        if (key !== 'destination' && key !== 'phone') {
-          extraParams.append(key, value);
+        if (key === 'destination') return;
+        if (key === 'phone') {
+          // Use the corrected phone state ('+' restored) rather than the raw param
+          params.set('phone', phone);
+        } else {
+          params.set(key, value);
         }
       });
 
-      // Build the redirect URL: destination + any sub params (no phone).
-      // URLSearchParams.toString() encodes '+' as '+' (form-encoding), but
-      // Everflow expects '%2B'. Replace any '+' with '%2B' throughout.
-      const extraStr = extraParams.toString().replace(/\+/g, '%2B');
-      const separator = fixedDestination.includes('?') ? '&' : '?';
+      // Build the final query string using encodeURIComponent on every key and value.
+      // This correctly encodes spaces as %20, + as %2B, @ as %40, etc.
+      const qs = Array.from(params.entries())
+        .map(([k, v]) => encodeURIComponent(k) + '=' + encodeURIComponent(v))
+        .join('&');
 
-      const redirectUrl = extraStr
-        ? fixedDestination + separator + extraStr
-        : fixedDestination;
-
+      const redirectUrl = destBase + (qs ? '?' + qs : '');
       window.location.href = redirectUrl;
     } else {
       // If no destination, show error
